@@ -19,6 +19,8 @@ class DescribeApplication : Application() {
         super.onCreate()
         engineController = LlamaEngineController()
         com.kreativekoala.whatsnew.WhatsNew.init(this)
+        // "Enjoying ReadAloud Describe?" (RatingKit-Android :enjoy): EmailSink, nothing is sent unless the person emails it. See EnjoyPrompt.
+        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), sink = com.kreativekoala.enjoy.EmailSink(EnjoyPrompt.SUPPORT_EMAIL)))
     }
 
     companion object {

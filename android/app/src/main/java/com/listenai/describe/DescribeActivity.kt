@@ -206,6 +206,8 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
     // generated description or an "(error: …)" payload from JNI.
     var description by remember { mutableStateOf<String?>(null) }
     var describing by remember { mutableStateOf(false) }
+    // Finished descriptions in this screen (for "Enjoying ReadAloud Describe?", see EnjoyPrompt).
+    var describedCount by remember { mutableStateOf(0) }
 
     // Auto-trigger on first composition for the current ModelKind.
     // Idempotent — returns immediately if its GGUFs are already on disk.
@@ -245,6 +247,15 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
         if (!whatsNewSafe) return@LaunchedEffect
         delay(1500)
         (context as? Activity)?.let { WhatsNew.maybeShow(it) }
+    }
+
+    // "Enjoying ReadAloud Describe?": only once a description has finished AND been read aloud, never while generating or speaking,
+    // so it never talks over the description or interrupts TalkBack mid-result.
+    val enjoySafe = describedCount > 0 && !describing && ttsState !is DescribeTts.State.Speaking
+    LaunchedEffect(enjoySafe, describedCount) {
+        if (!enjoySafe) return@LaunchedEffect
+        delay(EnjoyPrompt.SHOW_DELAY_MS)
+        (context as? Activity)?.let { EnjoyPrompt.maybeShow(it, EnjoyPrompt.PLACEMENT_AFTER_DESCRIBE) }
     }
 
     // Compose-scoped coroutine for the JNI streaming callback to
@@ -396,6 +407,10 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
             val generated = tokensDone.await()
             val dt = System.currentTimeMillis() - t0
             Log.i("DescribeActivity", "stream done in ${dt}ms, generated=$generated, chars=${accumulated.length}")
+            if (generated > 0 && accumulated.isNotBlank()) {
+                EnjoyPrompt.recordDescription(context)
+                describedCount += 1
+            }
             describing = false
         }
     }
