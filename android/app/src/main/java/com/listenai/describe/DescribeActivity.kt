@@ -36,6 +36,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -484,6 +487,12 @@ private fun ModelSelectorCard(
                             onClick = { onSelect(kind) },
                             role = Role.RadioButton,
                         )
+                        // The focusable row carries its own label and no
+                        // child nodes. Before, the row node had no text of
+                        // its own (only an empty RadioButton child), which
+                        // screen readers announced as "Unlabeled". Placed
+                        // after selectable() so its role/state/click stay.
+                        .clearAndSetSemantics { contentDescription = kind.accessibilityLabel }
                         .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -628,12 +637,19 @@ private fun GestureSettingsCard() {
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.weight(1f),
                     )
-                    Button(onClick = {
+                    Button(
+                        // Say which gesture this button changes; the
+                        // button text alone ("Next item") has no context.
+                        modifier = Modifier.semantics {
+                            contentDescription = "${slot.label}: ${current.displayName}"
+                        },
+                        onClick = {
                         val entries = GestureAction.entries
                         val next = entries[(entries.indexOf(current) + 1) % entries.size]
                         store.setAction(slot.gestureId, next)
                     }) {
-                        Text(current.displayName)
+                        // Cleared so the label is not read twice.
+                        Text(current.displayName, modifier = Modifier.clearAndSetSemantics {})
                     }
                 }
             }
@@ -673,12 +689,16 @@ private fun TranslateSettingsCard() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Button(onClick = {
+            Button(
+                modifier = Modifier.semantics {
+                    contentDescription = "Translate to: ${target.displayName}"
+                },
+                onClick = {
                 val options = TranslateSettings.LANGUAGE_OPTIONS
                 val next = options[(options.indexOf(target) + 1) % options.size]
                 store.setTargetLanguage(next)
             }) {
-                Text(target.displayName)
+                Text(target.displayName, modifier = Modifier.clearAndSetSemantics {})
             }
         }
     }

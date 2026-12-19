@@ -12,8 +12,8 @@ android {
         applicationId = "com.listenai.describe"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.3.1"
+        versionCode = 11
+        versionName = "0.3.2"
 
         // M11: added x86_64 alongside arm64-v8a. Unblocks emulator-based
         // testing (arm64-only meant every native-path check in this repo
@@ -138,6 +138,9 @@ dependencies {
     implementation("com.google.mlkit:translate:17.0.3")
     // Bridges ML Kit's Task-based API into suspend functions (Task.await()).
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+
+    // Unit tests (JVM)
+    testImplementation("junit:junit:4.13.2")
 
     // Debug
     debugImplementation("androidx.compose.ui:ui-tooling")
