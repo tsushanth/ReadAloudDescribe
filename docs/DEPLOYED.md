@@ -2,16 +2,16 @@
 
 The app has no production release. It is distributed on testing tracks only.
 
-## Current Play state (checked 2026-11-25)
+## Current Play state (checked 2026-12-18)
 
 | Track | versionCode | targetSdk |
 |---|---|---|
-| internal | 9 (0.3.0) | 35 |
+| internal | 10 (0.3.1) | 36 |
 | closed (alpha) | 2 (0.1.0) | 35 |
 | open (beta) | none | |
 | production | none | |
 
-## 0.3.1 (versionCode 10): built, NOT released
+## 0.3.1 (versionCode 10): released to internal testing 2026-12-18
 
 - targetSdk / compileSdk 36. Signed release bundle built from `android/` tree
   `481cd617cc1014375479f7068ff6d2543761192c`.
@@ -28,8 +28,17 @@ The app has no production release. It is distributed on testing tracks only.
   same 403 "Your accessibility permission declaration needs to be updated." Play state is
   unchanged (internal 9, alpha 2). The declaration is still not updated.
 
-After the declaration is accepted, release versionCode 10 to the internal and
-closed testing tracks, then update the table above and tag the commit `v0.3.1`.
+- 2026-12-18 ~17:25: released to the internal track through Play Console on the S22
+  (the API path was still refused). Built from main `afe8281` (android tree
+  `481cd617cc1014375479f7068ff6d2543761192c`, same as above), bundle SHA-256
+  `62ef41b5b876c61fc79f7953418e003ded0c1b34e4889d674c5584f6f601962d`, upload key
+  ED:D1…52:F7. The release replaces versionCode 9; no other queued change was sent with
+  it. The API read confirms `internal: completed [10]`.
+- After that release the API still refused an empty edit with the same 403, so the
+  accessibility declaration itself still has to be filed (as an accessibility tool) in
+  Play Console before API edits work again.
+
+After the declaration is accepted, release versionCode 10 to the closed testing track, then update the table above and tag the commit `v0.3.1`.
 If anything under `android/` changed since the tree listed above, rebuild first.
 
 ## Building
