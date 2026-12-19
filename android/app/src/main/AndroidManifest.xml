@@ -15,11 +15,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- M9: voice dictation capture (system SpeechRecognizer). -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-feature
-        android:name="android.hardware.microphone"
-        android:required="false" />
+    <!-- M9 voice dictation is reachable only from the debug broadcast, so
+         RECORD_AUDIO lives in src/debug/AndroidManifest.xml and release
+         builds never declare or request the microphone. -->
 
     <!-- For the in-app camera flow (Day 7+) -->
     <uses-feature
