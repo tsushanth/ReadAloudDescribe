@@ -18,6 +18,7 @@ class DescribeApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         engineController = LlamaEngineController()
+        com.kreativekoala.whatsnew.WhatsNew.init(this)
     }
 
     companion object {
