@@ -65,7 +65,10 @@ import com.listenai.describe.model.ModelKind
 import com.listenai.describe.settings.DescribeSettings
 import com.listenai.describe.tts.DescribeTts
 import com.listenai.describe.ui.theme.ReadAloudDescribeTheme
+import android.app.Activity
+import com.kreativekoala.whatsnew.WhatsNew
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.DisposableEffect
 
@@ -233,6 +236,15 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
     val ttsState by tts.state.collectAsState()
     DisposableEffect(Unit) {
         onDispose { tts.shutdown() }
+    }
+
+    // WhatsNew update card: home screen only (launcher entry, no shared
+    // image) and never while a description is being generated or spoken.
+    val whatsNewSafe = sharedImage == null && !describing && ttsState !is DescribeTts.State.Speaking
+    LaunchedEffect(whatsNewSafe) {
+        if (!whatsNewSafe) return@LaunchedEffect
+        delay(1500)
+        (context as? Activity)?.let { WhatsNew.maybeShow(it) }
     }
 
     // Compose-scoped coroutine for the JNI streaming callback to
