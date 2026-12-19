@@ -21,6 +21,12 @@ The app has no production release. It is distributed on testing tracks only.
   changes, with "Your accessibility permission declaration needs to be updated."
   The declaration has to be updated in Play Console before any upload.
 - Not tested on a device. The repo has no unit tests.
+- 2026-12-18: rebuilt from main `fd9cff2` (bundle SHA-256
+  `dc5548cf2092ca91f26b44496f4a1dd9f6e42b515d234ab86e641ece7d1f11ec`, upload key
+  ED:D1…52:F7, targetSdk 36). The bundle upload to an edit succeeded, but the commit
+  (internal track, `changesInReviewBehavior=ERROR_IF_IN_REVIEW`) was refused with the
+  same 403 "Your accessibility permission declaration needs to be updated." Play state is
+  unchanged (internal 9, alpha 2). The declaration is still not updated.
 
 After the declaration is accepted, release versionCode 10 to the internal and
 closed testing tracks, then update the table above and tag the commit `v0.3.1`.
