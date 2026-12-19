@@ -93,6 +93,16 @@ enum class ModelKind(
         textSha256 = "6f67b8036b2469fcd71728702720c6b51aebd759b78137a8120733b4d66438bc",
     );
 
+    /**
+     * Spoken label for the model picker row. Screen readers say "~" as
+     * "tilde", so the size is written out ("Fast model, about 640 MB
+     * download"). Set as the row's contentDescription so the focusable
+     * node itself carries the label instead of relying on the reader to
+     * gather it from child nodes.
+     */
+    val accessibilityLabel: String
+        get() = "$displayName model, about ${sizeLabel.removePrefix("~")} download"
+
     companion object {
         // Fresh installs (and resets — see Warren's report of "the old one"
         // taking ~2 minutes per image after a device reset) previously
