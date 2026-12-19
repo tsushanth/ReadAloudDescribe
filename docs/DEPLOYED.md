@@ -1,15 +1,38 @@
 # Deploy notes (Google Play, com.listenai.describe)
 
-The app has no production release. It is distributed on testing tracks only.
+The app is not live in production yet: versionCode 11 sits on production as a draft
+because the production track has no countries selected (see below).
 
-## Current Play state (checked 2026-12-18)
+## Current Play state (checked 2026-12-18 22:50)
 
-| Track | versionCode | targetSdk |
+| Track | versionCode | status |
 |---|---|---|
-| internal | 10 (0.3.1) | 36 |
-| closed (alpha) | 2 (0.1.0) | 35 |
+| internal | 11 (0.3.2) | completed |
+| closed (alpha) | 2 (0.1.0) | completed |
 | open (beta) | none | |
-| production | none | |
+| production | 11 (0.3.2) | draft |
+
+## 0.3.2 (versionCode 11): 2026-12-18
+
+- Main `940a1d0` (PR #6), android tree `a417546691c2ef9783925888596859c638733b9e`,
+  tag `play/0.3.2-11`. Bundle SHA-256
+  `42ec247b0ad9591aac2e1189d184974477b6e9f0fd9832d51cbae8048cacfc07`, upload key
+  ED:D1…52:F7 (same as vc10).
+- Fix: the model picker radio rows were announced as "Unlabeled" (the focusable row
+  node had no label of its own). They now expose a RadioButton node with content
+  description "Fast model, about 640 MB download" and the checked state. Gesture and
+  translate buttons say what they change. The app's own reader falls back to child
+  text. 7 JVM unit tests pass.
+- Smoke test: release bundle installed via bundletool on an API 34 emulator; app
+  launches, uiautomator dump shows the labelled radio nodes; tapping toggles them.
+- Play: the accessibility declaration is accepted (API edits work again). The API
+  refused a completed production release with "Release in track targeting no
+  countries"; per-release `countryTargeting` is only accepted for staged releases,
+  and track country availability is read-only in the API. So vc11 was committed as
+  internal `completed` and production `draft`.
+- To go live: in Play Console > Production > Countries/regions, add the same
+  countries as ReadAloud (com.listenai: 177 countries plus "rest of world"), then
+  edit the draft release (vc11) and roll out to 100%.
 
 ## 0.3.1 (versionCode 10): released to internal testing 2026-12-18
 
