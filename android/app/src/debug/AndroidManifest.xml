@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- M9: voice dictation capture (system SpeechRecognizer). Debug builds
+         only: the one trigger is the ACTION_DEBUG_DICTATE broadcast in
+         DescribeAccessibilityService, which release builds do not register. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+</manifest>

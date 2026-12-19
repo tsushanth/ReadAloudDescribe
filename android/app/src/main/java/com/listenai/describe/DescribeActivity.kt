@@ -424,7 +424,8 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
             )
             GestureSettingsCard()
             TranslateSettingsCard()
-            MicPermissionCard()
+            // Dictation is debug-only (adb broadcast), so release builds never ask for the mic.
+            if (BuildConfig.DEBUG) MicPermissionCard()
             // Engine handle + llama system_info are dev-only diagnostics.
             // Hide in release builds so Play screenshots / shipped UI
             // stay clean.
