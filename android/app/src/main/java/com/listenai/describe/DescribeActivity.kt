@@ -283,6 +283,8 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
                 )
                 val dt = System.currentTimeMillis() - t0
                 engineHandle = engineController.handle   // triggers the describe LaunchedEffect
+                // A failed load left the shared image on "will appear once the model is ready" forever (release builds hide engineStatus).
+                if (!ok && sharedImage != null) description = DescribeOutcome.ENGINE_FAILED
                 engineStatus = if (ok)
                     "Engine: loaded ${selectedModel.displayName} (handle=${engineController.handle}, ${dt}ms)"
                 else
@@ -416,6 +418,10 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
                 // Calm moment for Play's update dialog: only marks it; the home screen uses it once idle again.
                 com.kreativekoala.update.InAppUpdate.noteCalmMoment()
                 describedCount += 1
+            }
+            // A throw or an empty answer used to leave the placeholder up with nothing happening.
+            DescribeOutcome.messageAfterStream(generated, accumulated.toString(), description)?.let { msg ->
+                scope.launch(Dispatchers.Main) { description = msg }
             }
             describing = false
         }
@@ -835,7 +841,11 @@ private fun ImageReceivedContent(
                 // Speak / Stop control. The auto-speak LaunchedEffect
                 // already fired when the description landed; this gives
                 // the user a way to replay or stop.
-                if (ttsState is DescribeTts.State.Speaking) {
+                if (ttsState is DescribeTts.State.Failed) {
+                    // No working speech engine: "Read aloud again" would do nothing. Say why.
+                    Text(text = stringResource(R.string.tts_unavailable), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error)
+                } else if (ttsState is DescribeTts.State.Speaking) {
                     Button(onClick = onStop) {
                         Text("Stop speaking")
                     }
