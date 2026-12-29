@@ -248,6 +248,10 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
         if (!whatsNewSafe) return@LaunchedEffect
         (context as? androidx.activity.ComponentActivity)?.let { com.kreativekoala.update.InAppUpdate.onHomeResumed(it) }
     }
+    // A shared image, a description starting or speech starting (none pause the activity) cancel this visit's pending card / Play prompt.
+    androidx.compose.runtime.DisposableEffect(whatsNewSafe) {
+        onDispose { if (whatsNewSafe) com.kreativekoala.update.InAppUpdate.onHomeLeft() }
+    }
 
     // "Enjoying ReadAloud Describe?": only once a description has finished AND been read aloud, never while generating or speaking,
     // so it never talks over the description or interrupts TalkBack mid-result.
