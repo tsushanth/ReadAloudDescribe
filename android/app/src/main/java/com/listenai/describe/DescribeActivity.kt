@@ -66,7 +66,6 @@ import com.listenai.describe.settings.DescribeSettings
 import com.listenai.describe.tts.DescribeTts
 import com.listenai.describe.ui.theme.ReadAloudDescribeTheme
 import android.app.Activity
-import com.kreativekoala.whatsnew.WhatsNew
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -240,13 +239,14 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
         onDispose { tts.shutdown() }
     }
 
-    // WhatsNew update card: home screen only (launcher entry, no shared
-    // image) and never while a description is being generated or spoken.
+    // Home for in-app updates (RatingKit-Android :update): home screen only (launcher entry, no shared
+    // image) and never while a description is being generated or spoken. After a finished description,
+    // Play's update dialog may open here (behind the remote flag); otherwise the WhatsNew update card
+    // (the module waits about 1.5 s itself).
     val whatsNewSafe = sharedImage == null && !describing && ttsState !is DescribeTts.State.Speaking
     LaunchedEffect(whatsNewSafe) {
         if (!whatsNewSafe) return@LaunchedEffect
-        delay(1500)
-        (context as? Activity)?.let { WhatsNew.maybeShow(it) }
+        (context as? androidx.activity.ComponentActivity)?.let { com.kreativekoala.update.InAppUpdate.onHomeResumed(it) }
     }
 
     // "Enjoying ReadAloud Describe?": only once a description has finished AND been read aloud, never while generating or speaking,
@@ -409,6 +409,8 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
             Log.i("DescribeActivity", "stream done in ${dt}ms, generated=$generated, chars=${accumulated.length}")
             if (generated > 0 && accumulated.isNotBlank()) {
                 EnjoyPrompt.recordDescription(context)
+                // Calm moment for Play's update dialog: only marks it; the home screen uses it once idle again.
+                com.kreativekoala.update.InAppUpdate.noteCalmMoment()
                 describedCount += 1
             }
             describing = false
