@@ -3,6 +3,20 @@
 The app is not live in production yet: versionCode 11 sits on production as a draft
 because the production track has no countries selected (see below).
 
+## 0.3.5 (versionCode 14): 2026-12-30 ~02:25 UTC, production SAVED, NOT SENT for review
+
+- Play state before: production 13 (0.3.4) completed (live; 12 and 13 were not recorded here), internal 11, alpha 2.
+- Main `8807cc7` (bump PR #14; detached worktree at origin/main, tree identical, llama.cpp submodule
+  be4a6a63). Ships the tap-feedback audit (#13) and the shared in-app update module (#11, #12; Play prompt
+  behind remote flag, default off). Bundle SHA-256
+  `4b759c0e8f7864a5013bf67b6dd02f88ea20c9ca07986398c8a166dbd860b94f`, upload key ED:D1…52:F7, copy
+  ~/Documents/ReadAloudDescribe-releases/0.3.5-14/.
+- Production release 0.3.5 (14) at 100%, notes "Improvements and fixes.". The API refused to send it for review
+  ("Changes cannot be sent for review automatically"), so the edit was committed with
+  changesNotSentForReview=true. **To go live: Play Console > Publishing overview > Send changes for review.**
+- Not phone-tested (S22 offline at release time); 13 JVM unit tests pass on main.
+- Rollback: new versionCode from main `c04b21d`.
+
 ## Current Play state (checked 2026-12-18 22:50)
 
 | Track | versionCode | status |
