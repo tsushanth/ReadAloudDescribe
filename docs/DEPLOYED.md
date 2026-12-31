@@ -3,6 +3,16 @@
 The app is not live in production yet: versionCode 11 sits on production as a draft
 because the production track has no countries selected (see below).
 
+## 0.3.6 (versionCode 15): 2026-12-31 ~06:00 UTC, production 100%, SENT for review
+- Built on the Mac mini from main cba9ba70 (PR #18, squash; tree equal to the built branch). AAB sha256 68d2246eb84ef864...
+- Fixes the Dec 24 rejection (Broken Functionality: users cannot scroll): the main screen Column had no verticalScroll, so the
+  shared image's description and Read aloud were unreachable. Build 14 failed this on the S22 and was replaced, never sent.
+- Phone checks (S22, .prtest from the same tree): scroll, Gallery share + describe + Read aloud/Stop, no freeze while describing
+  (p99 46 ms), monkey 1500 clean. Record: release-checks/com.listenai.describe/15.json (pass).
+- Uploaded with play-submit.py; Play refused auto-send, so the edit was saved and "Send 3 changes for review" pressed in
+  Play Console (the release plus the pending 177 countries + rest of world). Feed entry kreative-koala-legal #426.
+- Rollback: fix forward as 16.
+
 ## 0.3.5 (versionCode 14): 2026-12-30 ~02:25 UTC, production SAVED, NOT SENT for review
 
 - Play state before: production 13 (0.3.4) completed (live; 12 and 13 were not recorded here), internal 11, alpha 2.
