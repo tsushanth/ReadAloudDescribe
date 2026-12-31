@@ -10,6 +10,8 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
@@ -437,6 +439,9 @@ private fun DescribeScreen(sharedImage: Uri?, nativeInfo: String) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                // The cards are taller than most screens: without this the shared image's description sits below the fold
+                // and cannot be reached (Play rejection 2026-12-24, "users cannot scroll").
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
